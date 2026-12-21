@@ -20,4 +20,5 @@ def pobierz_paczki_uzytkownika(user_id: int) -> list[dict]:
     - Filtruje listę i zwraca tylko paczki, których pole 'user_id' jest równe `user_id`.
     - Jeśli użytkownik nie ma żadnych paczek, zwraca pustą listę [].
     """
-    pass
+    paczki = json.loads(PACZKI_JSON)
+    return [paczka for paczka in paczki if paczka.get("user_id") == user_id]
