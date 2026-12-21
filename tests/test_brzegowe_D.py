@@ -13,7 +13,6 @@ def test_valid_ean13():
 
 
 # TESTY BRZEGOWE - PUSTE DANE
-
 def test_empty_string():
     result = scan_label_code("")
 
@@ -36,7 +35,6 @@ def test_spaces_around_valid_ean13():
 
 
 # TESTY BRZEGOWE - DŁUGOŚĆ EAN-13
-
 @pytest.mark.parametrize("code", [
     "590123412345",       # 12 cyfr
     "59012341234578",     # 14 cyfr
@@ -52,7 +50,6 @@ def test_invalid_ean13_length(code):
 
 
 # TESTY BRZEGOWE - CYFRA KONTROLNA
-
 def test_incorrect_ean13_checksum():
     result = scan_label_code("5901234123456")
 
@@ -61,7 +58,6 @@ def test_incorrect_ean13_checksum():
 
 
 # TESTY - NIEPOPRAWNE ZNAKI
-
 @pytest.mark.parametrize("code", [
     "59012341234AB",
     "590123412345!",
@@ -77,7 +73,6 @@ def test_invalid_characters(code):
 
 
 # TESTY - NIEPOPRAWNY TYP DANYCH
-
 @pytest.mark.parametrize("value", [
     None,
     1234567890123,
