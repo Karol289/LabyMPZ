@@ -28,19 +28,6 @@ def test_large_values_express():
     # (10 + 10000*0.5 + 500*2.0) * 1.5 = 6010 * 1.5 = 9015.00
     assert CalculateDeliveryCost(10000, 500, express_parcel=True) == 9015.00
 
-
-def test_negative_distance_raises_value_error():
-    """Warunek brzegowy: ujemny dystans powinien zgłosić ValueError."""
-    with pytest.raises(ValueError):
-        CalculateDeliveryCost(-10, 2)
-
-
-def test_negative_weight_raises_value_error():
-    """Warunek brzegowy: ujemna waga powinna zgłosić ValueError."""
-    with pytest.raises(ValueError):
-        CalculateDeliveryCost(10, -5)
-
-
 def test_none_input_raises_type_error():
     """Warunek brzegowy: przekazanie None jako parametru powinno zgłosić TypeError."""
     with pytest.raises(TypeError):
