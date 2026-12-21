@@ -22,6 +22,49 @@ Założenia funkcji `scan_label_code(raw_input: str) -> dict`:
 """
 
 
+import re
+
+_QR_PREFIX = "PKG:"
+_QR_ID_PATTERN = re.compile(r"^[A-Za-z0-9-]{3,}$")
+
+
+def _ean13_checksum_ok(digits: str) -> bool:
+    """Sprawdza cyfrę kontrolną EAN-13."""
+    first_12 = [int(d) for d in digits[:12]]
+
+    odd_positions_sum = sum(first_12[0::2])
+    even_positions_sum = sum(first_12[1::2])
+
+    total = odd_positions_sum * 1 + even_positions_sum * 3
+    expected_check_digit = (10 - (total % 10)) % 10
+
+    return expected_check_digit == int(digits[12])
+
+
+def _error(message: str) -> dict:
+    return {"valid": False, "type": None, "code": None, "error": message}
+
+
 def scan_label_code(raw_input: str) -> dict:
     """Przetwarza i weryfikuje kod etykiety odczytany ze skanera QR/EAN."""
-    raise NotImplementedError("Funkcja scan_label_code nie została jeszcze zaimplementowana.")
+    if not isinstance(raw_input, str):
+        return _error("Input must be a string")
+
+    code = raw_input.strip()
+    if not code:
+        return _error("The code is empty.")
+
+    if code.startswith(_QR_PREFIX):
+        package_id = code[len(_QR_PREFIX):]
+        if not _QR_ID_PATTERN.match(package_id):
+            return _error("Niepoprawny identyfikator paczki w kodzie QR.")
+        return {"valid": True, "type": "QR", "code": code, "error": None}
+
+    if code.isdigit() and code.isascii():
+        if len(code) != 13:
+            return _error("EAN-13 code must have 13 digits.")
+        if not _ean13_checksum_ok(code):
+            return _error("Incorrect EAN-13 checksum.")
+        return {"valid": True, "type": "EAN-13", "code": code, "error": None}
+
+    return _error("Etiquette format not recognized.")
