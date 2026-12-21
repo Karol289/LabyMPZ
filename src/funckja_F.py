@@ -15,4 +15,4 @@ paczki = {
 
 
 def wyszukaj_paczke(numer):
-    pass
+    return paczki.get(numer)
