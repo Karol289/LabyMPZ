@@ -1,3 +1,4 @@
+
 def get_recipient_contact(parcel_id: str, parcels_db: dict) -> dict:
     """
     Zwraca dane kontaktowe odbiorcy paczki (imi� i nazwisko oraz numer telefonu)
@@ -24,4 +25,8 @@ def get_recipient_contact(parcel_id: str, parcels_db: dict) -> dict:
     Wyj�tki:
     - KeyError: gdy paczka o podanym parcel_id nie istnieje w parcels_db.
     """
-    raise NotImplementedError("Funkcja nie zosta�a jeszcze zaimplementowana.")
+    return {
+        "parcel_id": parcel_id,
+        "recipient_name": parcels_db[parcel_id]["recipient"]["full_name"],
+        "phone": parcels_db[parcel_id]["recipient"]["phone"]
+    }
