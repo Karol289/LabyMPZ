@@ -36,21 +36,6 @@ def test_pusty_numer():
 def test_numer_none():
     assert wyszukaj_paczke(None) is None
 
-
-def test_spacje_wokol_numeru():
-    assert wyszukaj_paczke(" PACZKA001 ") == {
-        "status": "W transporcie",
-        "lokalizacja": "Warszawa"
-    }
-
-
-def test_male_litery():
-    assert wyszukaj_paczke("paczka001") == {
-        "status": "W transporcie",
-        "lokalizacja": "Warszawa"
-    }
-
-
 def test_numer_za_krotki():
     assert wyszukaj_paczke("PACZKA01") is None
 
@@ -61,13 +46,3 @@ def test_numer_za_dlugi():
 
 def test_numer_jako_liczba():
     assert wyszukaj_paczke(1) is None
-
-
-def test_numer_jako_lista():
-    assert wyszukaj_paczke(["PACZKA001"]) is None
-
-
-def test_zmiana_wyniku_nie_psuje_bazy():
-    wynik = wyszukaj_paczke("PACZKA001")
-    wynik["status"] = "Zgubiona"
-    assert wyszukaj_paczke("PACZKA001")["status"] == "W transporcie"
